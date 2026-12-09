@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a triangle-local, fully symmetric joint distribution $p$ with four outcomes per party such that $p(A=B=C)=\\sum_{k=1}^4 p(k,k,k)>\\frac14$?",
+      "id": "existence-and-four-outcomes",
+      "lean_fragment": "∃ p : Fin 4 → Fin 4 → Fin 4 → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Triangle locality means there are measurable conditional probability kernels $p_A,p_B,p_C$ on $O$. For each pair of source values, the four probabilities of each kernel are nonnegative and sum to one.",
+      "id": "measurable-response-kernels",
+      "lean_fragment": "  ∃ pA pB pC : Fin 4 → ℝ → ℝ → ℝ,\n    (∀ a, Measurable (Function.uncurry (pA a))) ∧\n    (∀ b, Measurable (Function.uncurry (pB b))) ∧\n    (∀ c, Measurable (Function.uncurry (pC c))) ∧\n    (∀ a x y, 0 ≤ pA a x y) ∧ (∀ b x y, 0 ≤ pB b x y) ∧ (∀ c x y, 0 ≤ pC c x y) ∧\n    (∀ x y, ∑ a, pA a x y = 1) ∧ (∀ x y, ∑ b, pB b x y = 1) ∧ (∀ x y, ∑ c, pC c x y = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Triangle locality means there are measurable conditional probability kernels $p_A,p_B,p_C$ on $O$. For each pair of source values, the four probabilities of each kernel are nonnegative and sum to one. For every $a,b,c\\in O$,\n$$p(a,b,c)=\\int_{[0,1]^3}p_A(a\\mid\\beta,\\gamma)\\,p_B(b\\mid\\gamma,\\alpha)\\,p_C(c\\mid\\alpha,\\beta)\\,d\\alpha\\,d\\beta\\,d\\gamma.$$",
+      "id": "source-product-and-factorization",
+      "lean_fragment": "    ∀ a b c, p a b c = ∫ t in Icc (0 : ℝ) 1 ×ˢ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),\n      pA a t.2.1 t.2.2 * pB b t.2.2 t.1 * pC c t.1 t.2.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Full symmetry means that $p$ is invariant under every permutation of the three parties and under every permutation of $O$ applied simultaneously to all three outputs.",
+      "id": "party-and-joint-output-symmetry",
+      "lean_fragment": "def TriangleFullySymmetric (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : Prop :=\n  (∀ π : Equiv.Perm (Fin 3), ∀ o : Fin 3 → Fin 4,\n      p (o (π 0)) (o (π 1)) (o (π 2)) = p (o 0) (o 1) (o 2)) ∧\n    ∀ σ : Equiv.Perm (Fin 4), ∀ a b c, p (σ a) (σ b) (σ c) = p a b c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p(A=B=C)=\\sum_{k=1}^4 p(k,k,k)>\\frac14$?",
+      "id": "strict-diagonal-agreement",
+      "lean_fragment": "TriangleLocal p ∧ TriangleFullySymmetric p ∧ (1 : ℝ) / 4 < triangleAgreement p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a743d4c65f164c4d201dee5f6c279fd568001f2a",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a joint law with four outcomes per party that is classically triangle-local, exactly fully symmetric, and has agreement probability strictly greater than 1/4.",
+      "credit": "Elisa Bäumer, Victor Gitton, Tamás Kriváchy, Nicolas Gisin, and Renato Renner posed the question in arXiv:2405.08939v1, §V, p. 8. TrureTuring later certified a witness with agreement probability 41/144.",
+      "motivation": "The authors’ analytical triangle-local construction reaches agreement probability 1/4. Their numerical models exceed that value with small deviations from symmetry.",
+      "statement": "Does there exist a triangle-local, fully symmetric joint distribution $p$ with four outcomes per party such that $p(A=B=C)=\\sum_{k=1}^4 p(k,k,k)>\\frac14$?",
+      "title": "Fully symmetric triangle-local agreement above one quarter (Bäumer et al., §V)"
+    },
+    "zh": {
+      "contribution": "命题询问每方有四种输出时，是否存在严格完全对称的经典三角局域联合分布，使三方输出相同的概率严格超过四分之一。",
+      "credit": "Elisa Bäumer、Victor Gitton、Tamás Kriváchy、Nicolas Gisin 和 Renato Renner 在 arXiv:2405.08939v1 第 8 页第 V 节提出该问题。TrureTuring 后来形式化验证了相同概率为 41/144 的见证。",
+      "motivation": "原作者的解析三角局域构造使三方输出相同的概率达到四分之一。论文的数值模型以接近完全对称的分布超过了这一值。",
+      "statement": "在每方有四个可能输出的三角网络中，是否存在一个完全对称的局域联合分布 $p$，使得 $p(A=B=C)=\\sum_{k=1}^4 p(k,k,k)>\\frac14$？",
+      "title": "完全对称的三角网络局域分布能否使三方输出相同的概率超过四分之一（Bäumer 等，§V）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044857-14FC-TriangleLocalAgreementAboveOneQuarter",
+  "review_scope": {
+    "boundary_cases": "The response kernels extend measurably by coordinatewise clipping. Zero output probabilities are allowed. A law with agreement exactly 1/4 fails the strict threshold.",
+    "correspondence": {
+      "conclusion": "There exists one joint distribution in that model class with the diagonal probability sum strictly larger than one quarter.",
+      "correspondence": "Fin 4 relabels the four outcomes, the integral on the product cube gives the normalized joint probabilities, the two permutation conditions give full symmetry, and the probability of the equal-output event is the diagonal sum.",
+      "definitions": "Section II.A.1, Eq. (1) defines the triangle factorization. Section II.C gives the common four-outcome domain, party and joint output permutations, and the agreement event in Eq. (3).",
+      "hypotheses": "The three source variables are independent uniform unit-interval variables. Each party has a measurable stochastic response to its incident sources and the joint distribution has both required invariances.",
+      "reviewer": "site-review-upA_SSCzZce2AVy-rFTe8fiENF5yX_xNQB6cRX9zFoc",
+      "scope": "The target is the full four-outcome existence question in §V. Appendix A.4 asks separately for the exact maximum. The same-paper penalty bounds and EJM questions concern other properties.",
+      "source_statement": "The explicit Open Problem in §V, p. 8 of arXiv:2405.08939v1 follows the paragraph specifying four outcomes per party and asks if exact full symmetry and triangle locality permit p(A=B=C)>1/4."
+    },
+    "dependencies": "The frozen target uses Mathlib.MeasureTheory.Integral.Prod and Mathlib.MeasureTheory.Function.Floor. Each substantive predicate is defined in the frozen file.",
+    "domains": "There are three parties and four output labels. The Lean response functions are defined on ℝ² and integrated on the two relevant source coordinates of [0,1]³.",
+    "nonvacuity": "The uniform law is triangle-local and fully symmetric. The paper’s analytic strategy attains 1/4, and the later pinned Lean proof certifies a 41/144 witness.",
+    "preparer": "site-publication-a743d4c65f164c4d201dee5f6c279fd568001f2a",
+    "reviewer": "site-review-upA_SSCzZce2AVy-rFTe8fiENF5yX_xNQB6cRX9zFoc",
+    "source_sha256": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd",
+    "target_digest": "6cc38e3ece46a50636eceb6ee2d01c5bb0c8a352dc6d089413afb97f5702e849"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elisa Bäumer",
+      "Victor Gitton",
+      "Tamás Kriváchy",
+      "Nicolas Gisin",
+      "Renato Renner"
+    ],
+    "locator": "arXiv:2405.08939v1. §V, p. 8, the paragraph explicitly labeled “Open Problem”. See §II.A.1, p. 2, Eq. (1) and §II.C, pp. 3–4, Eq. (3) for the setup and symmetry.",
+    "path": "README.md",
+    "prior_credit": "Bäumer, Gitton, Kriváchy, Gisin, and Renner posed the question and gave an analytic construction attaining 1/4. TrureTuring later formalized a fully symmetric, triangle-local distribution with agreement probability 41/144, giving an affirmative answer.",
+    "revision": "a743d4c65f164c4d201dee5f6c279fd568001f2a",
+    "sha256": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd"
+  },
+  "source_digest": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd",
+  "sources": {
+    "README.md": {
+      "sha256": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Integral.Prod\nimport Mathlib.MeasureTheory.Function.Floor\n\nopen MeasureTheory Set\n\n/-- Locality with three independent uniform sources and measurable conditional probabilities. -/\ndef TriangleLocal (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : Prop :=\n  ∃ pA pB pC : Fin 4 → ℝ → ℝ → ℝ,\n    (∀ a, Measurable (Function.uncurry (pA a))) ∧\n    (∀ b, Measurable (Function.uncurry (pB b))) ∧\n    (∀ c, Measurable (Function.uncurry (pC c))) ∧\n    (∀ a x y, 0 ≤ pA a x y) ∧ (∀ b x y, 0 ≤ pB b x y) ∧ (∀ c x y, 0 ≤ pC c x y) ∧\n    (∀ x y, ∑ a, pA a x y = 1) ∧ (∀ x y, ∑ b, pB b x y = 1) ∧ (∀ x y, ∑ c, pC c x y = 1) ∧\n    ∀ a b c, p a b c = ∫ t in Icc (0 : ℝ) 1 ×ˢ (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1),\n      pA a t.2.1 t.2.2 * pB b t.2.2 t.1 * pC c t.1 t.2.1\n\n/-- Invariance under party permutations and joint permutations of the four outcome labels. -/\ndef TriangleFullySymmetric (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : Prop :=\n  (∀ π : Equiv.Perm (Fin 3), ∀ o : Fin 3 → Fin 4,\n      p (o (π 0)) (o (π 1)) (o (π 2)) = p (o 0) (o 1) (o 2)) ∧\n    ∀ σ : Equiv.Perm (Fin 4), ∀ a b c, p (σ a) (σ b) (σ c) = p a b c\n\n/-- Probability that all three outputs agree. -/\ndef triangleAgreement (p : Fin 4 → Fin 4 → Fin 4 → ℝ) : ℝ := ∑ k, p k k k\n\n/-- The existence proposition in the Open Problem of Bäumer et al. (arXiv:2405.08939v1, §V). -/\ndef wishpool_target_prop : Prop :=\n  ∃ p : Fin 4 → Fin 4 → Fin 4 → ℝ,\n    TriangleLocal p ∧ TriangleFullySymmetric p ∧ (1 : ℝ) / 4 < triangleAgreement p\n",
+    "state": "preparing",
+    "target_digest": "6cc38e3ece46a50636eceb6ee2d01c5bb0c8a352dc6d089413afb97f5702e849"
+  },
+  "target_id": "proposition"
+}
