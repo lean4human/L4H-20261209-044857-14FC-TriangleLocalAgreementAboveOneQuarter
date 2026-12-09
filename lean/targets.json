@@ -24,6 +24,30 @@
           "value": "原作者的解析构造使三方输出相同的概率达到四分之一。此题追问，在保持严格的完全对称性与经典三角网络局域性的条件下，该概率能否更高。这一概率可用来衡量三角网络中对称关联的候选上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The response kernels extend measurably by coordinatewise clipping. Zero output probabilities are allowed. A law with agreement exactly 1/4 fails the strict threshold.",
+        "correspondence": {
+          "conclusion": "There exists one joint distribution in that model class with the diagonal probability sum strictly larger than one quarter.",
+          "correspondence": "Fin 4 relabels the four outcomes, the integral on the product cube gives the normalized joint probabilities, the two permutation conditions give full symmetry, and the probability of the equal-output event is the diagonal sum.",
+          "definitions": "Section II.A.1, Eq. (1) defines the triangle factorization. Section II.C gives the common four-outcome domain, party and joint output permutations, and the agreement event in Eq. (3).",
+          "hypotheses": "The three source variables are independent uniform unit-interval variables. Each party has a measurable stochastic response to its incident sources and the joint distribution has both required invariances.",
+          "reviewer": "site-review-upA_SSCzZce2AVy-rFTe8fiENF5yX_xNQB6cRX9zFoc",
+          "scope": "The target is the full four-outcome existence question in §V. Appendix A.4 asks separately for the exact maximum. The same-paper penalty bounds and EJM questions concern other properties.",
+          "source_statement": "The explicit Open Problem in §V, p. 8 of arXiv:2405.08939v1 follows the paragraph specifying four outcomes per party and asks if exact full symmetry and triangle locality permit p(A=B=C)>1/4."
+        },
+        "dependencies": "The frozen target uses Mathlib.MeasureTheory.Integral.Prod and Mathlib.MeasureTheory.Function.Floor. Each substantive predicate is defined in the frozen file.",
+        "domains": "There are three parties and four output labels. The Lean response functions are defined on ℝ² and integrated on the two relevant source coordinates of [0,1]³.",
+        "evidence": {
+          "audit_sha256": "383e18d5a9314caa9c574085209a635fcbc8ca665ecbe4573677b75313f9bc36",
+          "owner_pull_request": 1,
+          "proposal_sha256": "968869529b26011ebacddd0056219d3b9c708885d6b7485047d6fff31e68cc7e"
+        },
+        "nonvacuity": "The uniform law is triangle-local and fully symmetric. The paper’s analytic strategy attains 1/4, and the later pinned Lean proof certifies a 41/144 witness.",
+        "preparer": "site-publication-a743d4c65f164c4d201dee5f6c279fd568001f2a",
+        "reviewer": "site-review-upA_SSCzZce2AVy-rFTe8fiENF5yX_xNQB6cRX9zFoc",
+        "source_sha256": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd",
+        "target_digest": "6cc38e3ece46a50636eceb6ee2d01c5bb0c8a352dc6d089413afb97f5702e849"
+      },
       "source": {
         "authors": [
           "Elisa Bäumer",
@@ -38,7 +62,7 @@
         "revision": "a743d4c65f164c4d201dee5f6c279fd568001f2a",
         "sha256": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6cc38e3ece46a50636eceb6ee2d01c5bb0c8a352dc6d089413afb97f5702e849"
     }
   }
