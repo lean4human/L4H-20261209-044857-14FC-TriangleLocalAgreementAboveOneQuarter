@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-044857-14FC-TriangleLocalAgreementAboveOneQuarter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a triangle-local, fully symmetric joint distribution $p$ with four outcomes per party such that $p(A=B=C)=\\sum_{k=1}^4 p(k,k,k)>\\frac14$?",
+          "title": "Fully symmetric triangle-local agreement above one quarter (Bäumer et al., §V)",
+          "value": "The question tests whether the agreement level reached by the authors’ analytic construction can be exceeded while preserving exact full symmetry and classical triangle locality. This probability helps calibrate proposed bounds on symmetric correlations in the triangle network."
+        },
+        "zh": {
+          "statement": "在每方有四个可能输出的三角网络中，是否存在一个完全对称的局域联合分布 $p$，使得 $p(A=B=C)=\\sum_{k=1}^4 p(k,k,k)>\\frac14$？",
+          "title": "完全对称的三角网络局域分布能否使三方输出相同的概率超过四分之一（Bäumer 等，§V）",
+          "value": "原作者的解析构造使三方输出相同的概率达到四分之一。此题追问，在保持严格的完全对称性与经典三角网络局域性的条件下，该概率能否更高。这一概率可用来衡量三角网络中对称关联的候选上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elisa Bäumer",
+          "Victor Gitton",
+          "Tamás Kriváchy",
+          "Nicolas Gisin",
+          "Renato Renner"
+        ],
+        "locator": "arXiv:2405.08939v1. §V, p. 8, the paragraph explicitly labeled “Open Problem”. See §II.A.1, p. 2, Eq. (1) and §II.C, pp. 3–4, Eq. (3) for the setup and symmetry.",
+        "path": "README.md",
+        "prior_credit": "Bäumer, Gitton, Kriváchy, Gisin, and Renner posed the question and gave an analytic construction attaining 1/4. TrureTuring later formalized a fully symmetric, triangle-local distribution with agreement probability 41/144, giving an affirmative answer.",
+        "revision": "a743d4c65f164c4d201dee5f6c279fd568001f2a",
+        "sha256": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd"
+      },
+      "state": "preparing",
+      "target_digest": "6cc38e3ece46a50636eceb6ee2d01c5bb0c8a352dc6d089413afb97f5702e849"
+    }
+  }
 }
