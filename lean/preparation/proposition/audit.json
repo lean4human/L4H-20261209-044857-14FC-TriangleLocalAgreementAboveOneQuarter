@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every output triple is in the finite domain, including all-equal triples and triples with zero probability.",
+      "clause": "existence-and-four-outcomes",
+      "conclusion": "The existential quantifier asks whether a distribution with these conditions attains agreement strictly above one quarter.",
+      "definitions": "The map k ↦ k + 1 identifies the Lean labels with the four outcomes in §II.C and the §V discussion.",
+      "dependencies": "The domain uses Fin 4 and the semantics of probability come from the normalized kernel factorization.",
+      "hypotheses": "The chosen array is constrained by triangle locality and both invariances, as in the §V question.",
+      "nonvacuity": "The independent uniform-output law and the analytic boundary construction are examples in this model class.",
+      "quantifiers": "There is one joint distribution on ordered triples of the same four labels, one label for each party.",
+      "scope_and_credit": "The original question and its four-outcome scope are due to the five authors of arXiv v1, §V, p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A kernel on [0,1]² extends by clipping both inputs to [0,1], and restriction of an extended kernel recovers the original.",
+      "clause": "measurable-response-kernels",
+      "conclusion": "The selected kernels are valid conditional distributions for the factorization in the local model.",
+      "definitions": "Componentwise measurability on ℝ² suffices for a finite-valued probability kernel. Nonnegativity and sum one give values in [0,1].",
+      "dependencies": "Equation (1), the conditional distributions in §II.A.1, and Mathlib measurability support these conditions.",
+      "hypotheses": "Each kernel is stochastic at every source pair and depends only on the two sources incident to its party.",
+      "nonvacuity": "Constant kernels with probability 1/4 for each label meet all measurability and normalization conditions.",
+      "quantifiers": "The three kernels are existentially chosen for the same joint law, and their conditions range over every output and input pair.",
+      "scope_and_credit": "This is the local response model of Bäumer and coauthors in §II.A.1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cube includes both endpoints of every interval, and any change confined to endpoint sets leaves the integral unchanged.",
+      "clause": "source-product-and-factorization",
+      "conclusion": "Each p entry is the indicated integral. The entries are nonnegative and sum to one by linearity and the three kernel normalizations.",
+      "definitions": "The integration variable is t = (α, (β, γ)). Lebesgue measure on the product cube gives three independent uniform sources.",
+      "dependencies": "Mathlib supplies the product measure, measurable kernels and the restricted Bochner integral used in the target.",
+      "hypotheses": "The incident pairs are (β, γ) at A, (γ, α) at B, and (α, β) at C. Bounded measurable kernel products are integrable on the cube.",
+      "nonvacuity": "The cube has volume one, and the product of three constant uniform kernels gives the law with each entry equal to 1/64.",
+      "quantifiers": "The factorization is required for every ordered triple of outcomes using the same three kernels.",
+      "scope_and_credit": "The product and assignment of sources reproduce Eq. (1) of the original five authors, §II.A.1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity permutations and triples with repeated labels are included, and the two permutation actions commute.",
+      "clause": "party-and-joint-output-symmetry",
+      "conclusion": "Each invariance is an equality of the output probability before and after its specified permutation.",
+      "definitions": "A function Fin 3 → Fin 4 encodes an ordered triple. One permutation of Fin 4 acts on all three entries at once.",
+      "dependencies": "Equiv.Perm and finite functions provide both permutation groups and the action on coordinates.",
+      "hypotheses": "Both invariances are conditions on the joint law p, with the response kernels allowed to vary across the parties.",
+      "nonvacuity": "The uniform joint law obeys both actions, and a law depending only on the number of distinct outputs also obeys them.",
+      "quantifiers": "The first clause ranges over every party permutation and output triple, and the second over every label permutation and output triple.",
+      "scope_and_credit": "The two invariances are the full-symmetry definition in Bäumer et al., arXiv v1, §II.C, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The analytic construction attaining exactly 1/4 is on the excluded boundary of the strict inequality.",
+      "clause": "strict-diagonal-agreement",
+      "conclusion": "The test is the strict real inequality 1/4 < triangleAgreement p, giving the affirmative existence proposition.",
+      "definitions": "triangleAgreement sums the four disjoint equal-output atoms. Full symmetry makes that sum equal to 4 p(1,1,1) in Eq. (3).",
+      "dependencies": "Finite summation, real division and the strict real order suffice to express the agreement test.",
+      "hypotheses": "The locality factorization and full symmetry are both retained when testing the value of the agreement probability.",
+      "nonvacuity": "The later pinned TrureTuring construction gives a joint law in the required class attaining 41/144.",
+      "quantifiers": "The same existential joint law is used in the threshold test and in the locality and symmetry conditions.",
+      "scope_and_credit": "The threshold and open formulation come from Bäumer et al., §V, p. 8. TrureTuring supplies the later affirmative proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "968869529b26011ebacddd0056219d3b9c708885d6b7485047d6fff31e68cc7e",
+  "repository": "lean4human/L4H-20261209-044857-14FC-TriangleLocalAgreementAboveOneQuarter",
+  "reviewer_operation": "site-review-upA_SSCzZce2AVy-rFTe8fiENF5yX_xNQB6cRX9zFoc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv v1 §V question and its immediately preceding four-outcome context fix the existential quantifier and the strict threshold. Equation (1) fixes the independent product of sources and all conditional response arguments. Section II.C fixes both permutation actions and the diagonal event. The kernel conditions imply nonnegative normalized joint mass, and coordinatewise clipping preserves the source domain. The two descriptions therefore have the same witnesses. The authorship and original open-question status are those of the preprint, where the numerical near-symmetric examples leave exact symmetry unresolved.",
+  "source_digest": "d4b07f3662ff611d4aa5a1d8d0d91fff34e3fdd40fc93de4e0d13e28c1efeabd",
+  "target_id": "proposition"
+}
